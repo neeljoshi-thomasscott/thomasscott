@@ -14,7 +14,9 @@
 .product-information-wrapper .product-media-container.media-fit-contain img{object-fit: cover;}
 .product-information-wrapper .product-details>.group-block{padding:0;}
 .product-information-wrapper .product-details .group-block-content{display:flex; justify-content:space-between; gap:0 !important;}
-.product-information-wrapper .product-details .thomasxxsheading, .product-information-wrapper .product-details .thomasxxsheading p{font-size:18px; color:var(--primary-color); font-weight:500; line-height:28px; margin-bottom:4px;}
+.product-information-wrapper .product-details .thomasxxsheading, .product-information-wrapper .product-details .thomasxxsheading :is(p, h1){font-size:18px; color:var(--primary-color); font-weight:500; line-height:28px; margin-bottom:4px;}
+/* SEO H1 product title: same look as the old <p> (undo global h1 preset) */
+.product-information-wrapper .product-details .thomasxxsheading h1{font-family:inherit; font-style:normal; letter-spacing:normal; text-transform:none; margin-top:0;}
 .product-information-wrapper .product-details .product-price{display:flex; flex-wrap:wrap; align-items:center; gap:0;}
 .product-information-wrapper .product-details .product-price .group{order:1;}
 .product-information-wrapper .product-details .product-price .price{font-size:28px; font-weight:700; color:var(--primary-color); line-height:38px; margin-right:7px;}
@@ -216,7 +218,7 @@
 
 }
 @media (max-width: 1199px) {
-.product-information-wrapper .product-details .thomasxxsheading p{font-size:14px; line-height:20px;}
+.product-information-wrapper .product-details .thomasxxsheading :is(p, h1){font-size:14px; line-height:20px;}
 .product-information-wrapper .product-details .product-price .price{font-size:20px; line-height:28px;}
 .product-information-wrapper .product-details .pdp-share-wishlist-icon{width: 90px; min-width: 90px; gap:6px;}
 .product-information-wrapper .product-details .pdp-share-wishlist-icon .pdp-share{width: 48px; min-width: 48px;}
@@ -251,7 +253,7 @@
 .product-information-wrapper .product-details{width:100%; min-width:100%; background:var(--white-color); padding: 0 20px;}
 .product-information-wrapper .product-details .title-wrapp{width:100%; min-width: 100%;}
 /* .product-information-wrapper .product-details .thomasxxsheading p{width:200px; font-size:16px; margin:0;} */
-.product-information-wrapper .product-details .thomasxxsheading p {
+.product-information-wrapper .product-details .thomasxxsheading :is(p, h1) {
         max-width: 100%;
         width:100%;
         font-size: 16px;
