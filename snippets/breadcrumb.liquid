@@ -93,8 +93,8 @@
       {%- endif -%}
 
       {%- comment -%} Menu titles can be uppercase ("SHIRTS") -> "Shirts" {%- endcomment -%}
-      {%- capture bc_par_title -%}{%- assign ws = bc_par_t | strip | downcase | split: ' ' -%}{%- for w in ws -%}{{ w | capitalize }}{%- unless forloop.last %} {% endunless -%}{%- endfor -%}{%- endcapture -%}
-      {%- capture bc_cat_title -%}{%- assign ws = bc_cat_t | strip | downcase | split: ' ' -%}{%- for w in ws -%}{{ w | capitalize }}{%- unless forloop.last %} {% endunless -%}{%- endfor -%}{%- endcapture -%}
+      {%- assign ws = bc_par_t | strip | downcase | split: ' ' -%}{%- assign bc_par_title = '' -%}{%- for w in ws -%}{%- assign wc = w | capitalize -%}{%- assign bc_par_title = bc_par_title | append: ' ' | append: wc -%}{%- endfor -%}{%- assign bc_par_title = bc_par_title | strip -%}
+      {%- assign ws = bc_cat_t | strip | downcase | split: ' ' -%}{%- assign bc_cat_title = '' -%}{%- for w in ws -%}{%- assign wc = w | capitalize -%}{%- assign bc_cat_title = bc_cat_title | append: ' ' | append: wc -%}{%- endfor -%}{%- assign bc_cat_title = bc_cat_title | strip -%}
 
       {%- if bc_par_title != '' -%}
         {{ separator }}
