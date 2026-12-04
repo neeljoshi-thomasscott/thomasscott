@@ -176,6 +176,34 @@
               "end_date": "",
               "end_time": ""
             }
+          },
+          "reward_aov500": {
+            "type": "reward",
+            "settings": {
+              "goal": 3000,
+              "reward_type": "discount",
+              "reward_text": "₹500 OFF",
+              "suffix": "",
+              "before_text": "Add {{goal}} more to unlock ₹500 OFF with code SAVE500",
+              "start_date": "",
+              "start_time": "",
+              "end_date": "",
+              "end_time": ""
+            }
+          },
+          "reward_aov1000": {
+            "type": "reward",
+            "settings": {
+              "goal": 5000,
+              "reward_type": "discount",
+              "reward_text": "₹1000 OFF",
+              "suffix": "",
+              "before_text": "₹500 OFF unlocked! Add {{goal}} more for ₹1000 OFF (code SAVE500)",
+              "start_date": "",
+              "start_time": "",
+              "end_date": "",
+              "end_time": ""
+            }
           }
         },
         "block_order": [
@@ -183,7 +211,9 @@
           "ts-cart-drawer-0",
           "banner_G7LrbX",
           "ts-cart-drawer-1",
-          "reward_wLhT4D"
+          "reward_wLhT4D",
+          "reward_aov500",
+          "reward_aov1000"
         ],
         "settings": {
           "enable": true,
@@ -202,14 +232,14 @@
           "timer_box_bg": "#000000",
           "timer_box_color": "#ffffff",
           "tier_enable": true,
-          "tier_condition": "quantity",
+          "tier_condition": "discounted",
           "tier_primary": "#000000",
           "tier_secondary": "#808080",
           "tier_confetti": true,
           "tier_applies": "all",
           "tier_collections": [],
           "tier_products": [],
-          "tier_complete_text": "You have unlocked all rewards!",
+          "tier_complete_text": "₹1000 OFF unlocked! Use code SAVE500 at checkout",
           "show_recs": true,
           "recs_heading": "Suggested for you",
           "recs_limit": 8,
