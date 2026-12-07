@@ -1,0 +1,204 @@
+{%- doc -%}
+  "Shop the post" product grid for blog posts. The admin picks products per article in
+  Shopify admin → Blog posts → (post) → Metafields:
+    custom.shop_products            list of products to show (order kept)
+    custom.shop_products_heading    heading above the grid (default "Shop The Look")
+    custom.shop_products_collection optional: "View All" link target; also the product
+                                    source (first 8) when no products are picked
+  Renders nothing when there are no products.
+
+  @param {object} article - The article
+  @param {object} section - The parent section (used for card / quick-add ids)
+{%- enddoc -%}
+
+{%- liquid
+  assign bpg_products = article.metafields.custom.shop_products.value
+  assign bpg_collection = article.metafields.custom.shop_products_collection.value
+  if bpg_products == blank and bpg_collection != blank
+    assign bpg_products = bpg_collection.products | slice: 0, 8
+  endif
+  assign bpg_heading = article.metafields.custom.shop_products_heading.value | default: 'Shop The Look'
+  assign bpg_list_name = 'Blog - ' | append: article.title
+-%}
+
+{%- if bpg_products != blank and bpg_products.size > 0 -%}
+  <div class="th-bpg" data-bpg>
+    <div class="th-bpg__head">
+      <h2 class="th-bpg__title">{{ bpg_heading | escape }}</h2>
+      {%- if bpg_collection != blank -%}
+        <a
+          class="th-bpg__view-all"
+          href="{{ bpg_collection.url }}"
+          data-track="blog_products_view_all"
+          data-track-label="{{ bpg_heading | escape }}"
+        >View All <span aria-hidden="true">&rarr;</span></a>
+      {%- endif -%}
+    </div>
+
+    <div class="th-bpg__track" data-bpg-track>
+      {%- for product in bpg_products -%}
+        <div class="th-bpg__item">
+          {%- render 'th-product-card', product: product, section: section, list_name: bpg_list_name -%}
+          {%- if product.available -%}
+            <button type="button" class="th-bpg__atc" data-bpg-atc data-track="blog_add_to_cart" data-track-label="{{ product.title | escape }}">
+              Add to cart
+            </button>
+          {%- else -%}
+            <button type="button" class="th-bpg__atc" disabled>Sold out</button>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="th-bpg__progress" data-bpg-progress hidden>
+      <span class="th-bpg__progress-bar" data-bpg-bar></span>
+    </div>
+  </div>
+{%- endif -%}
+
+  <style>
+    .th-bpg {
+      --bpg-btn: #9b7b3f;
+      --bpg-gap: 16px;
+      --bpg-cols: 3;
+      margin: 36px 0 40px;
+      clear: both;
+    }
+    .th-bpg__head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .th-blog-article-content .th-bpg__title,
+    .th-bpg__title {
+      margin: 0;
+      font-family: var(--font-heading--family);
+      font-weight: var(--font-heading--weight, 600);
+      font-size: 26px;
+      line-height: 1.25;
+      color: #111;
+    }
+    .th-blog-article-content .th-bpg__view-all,
+    .th-bpg__view-all {
+      flex: 0 0 auto;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #4a4a4a;
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 1px;
+      white-space: nowrap;
+    }
+    .th-bpg__track {
+      display: flex;
+      gap: var(--bpg-gap);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .th-bpg__track::-webkit-scrollbar { display: none; }
+    .th-bpg__item {
+      flex: 0 0 calc((100% - (var(--bpg-cols) - 1) * var(--bpg-gap)) / var(--bpg-cols));
+      min-width: 0;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #e6e6e6;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .th-bpg__item .th-product-card {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Undo the article body's image/paragraph spacing inside cards */
+    .th-blog-article-content .th-bpg img { margin: 0; }
+    .th-blog-article-content .th-bpg p { margin: 0; }
+    .th-blog-article-content .th-bpg a { text-decoration: none; }
+    .th-bpg .card-info { padding: 14px 14px 0; }
+    .th-bpg .product-title { font-size: 15px; line-height: 1.4; font-weight: 400; margin: 0 0 8px; }
+    /* The full-width button replaces the bag icon */
+    .th-bpg .quick-add-btn-desktop { display: none !important; }
+    .th-bpg__atc {
+      margin: 14px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--bpg-btn);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .th-bpg__atc:hover { filter: brightness(0.92); }
+    .th-bpg__atc:disabled { background: #bdbdbd; cursor: default; filter: none; }
+    .th-bpg__progress {
+      position: relative;
+      width: 100px;
+      height: 3px;
+      margin: 22px auto 0;
+      background: #e6e6e6;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .th-bpg__progress-bar {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: var(--bpg-btn);
+      border-radius: 3px;
+      transition: transform 0.15s ease-out;
+    }
+    @media (max-width: 749px) {
+      .th-bpg { --bpg-cols: 2; --bpg-gap: 10px; margin: 28px 0 32px; }
+      .th-blog-article-content .th-bpg__title,
+      .th-bpg__title { font-size: 20px; }
+      .th-bpg__view-all { font-size: 13px; }
+      .th-bpg .card-info { padding: 10px 10px 0; }
+      .th-bpg .product-title { font-size: 13px; }
+      .th-bpg__atc { margin: 10px; min-height: 38px; font-size: 12px; }
+    }
+  </style>
+  <script>
+    (function () {
+      function initGrid(root) {
+        if (root.dataset.bpgReady) return;
+        root.dataset.bpgReady = '1';
+        var track = root.querySelector('[data-bpg-track]');
+        var progress = root.querySelector('[data-bpg-progress]');
+        var bar = root.querySelector('[data-bpg-bar]');
+
+        // "Add to cart" opens the card's own size picker / quick-add (same as collection pages)
+        root.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-bpg-atc]');
+          if (!btn) return;
+          var trigger = btn.parentElement.querySelector('.quick-add-btn-desktop');
+          if (trigger) trigger.click();
+        });
+
+        function update() {
+          var max = track.scrollWidth - track.clientWidth;
+          if (max <= 2) { progress.hidden = true; return; }
+          progress.hidden = false;
+          var share = track.clientWidth / track.scrollWidth;
+          bar.style.width = (share * 100) + '%';
+          bar.style.transform = 'translateX(' + ((track.scrollLeft / max) * ((1 - share) / share) * 100) + '%)';
+        }
+        track.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+      }
+      function initAll() { document.querySelectorAll('[data-bpg]').forEach(initGrid); }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll);
+      else initAll();
+      document.addEventListener('shopify:section:load', initAll);
+    })();
+  </script>
