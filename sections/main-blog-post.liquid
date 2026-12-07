@@ -132,9 +132,28 @@
           </div>
         {% endif %}
 
+        {%- comment -%}
+          "Shop the post" grid (article metafields custom.shop_products*). Typing [products] on its
+          own line in the post puts the grid there; otherwise it goes after the content.
+        {%- endcomment -%}
+        {%- capture blog_product_grid -%}{% render 'blog-product-grid', article: article, section: section %}{%- endcapture -%}
+        {%- assign blog_content = article.content -%}
+        {%- assign blog_grid_inline = false -%}
+        {%- if blog_content contains '[products]' -%}
+          {%- assign blog_grid_inline = true -%}
+          {%- assign blog_content = blog_content
+            | replace: '<p>[products]</p>', '[products]'
+            | replace: '<p>[products]<br></p>', '[products]'
+            | replace_first: '[products]', blog_product_grid
+            | remove: '[products]'
+          -%}
+        {%- endif -%}
         <div class="th-blog-article-content rte" itemprop="articleBody">
-          {{ article.content }}
+          {{ blog_content }}
         </div>
+        {%- unless blog_grid_inline -%}
+          {{ blog_product_grid }}
+        {%- endunless -%}
 
         {% comment %} {% if article.tags.size > 0 and section.settings.show_tags %}
           <div class="th-blog-tags-wrap">
