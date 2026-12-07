@@ -157,9 +157,27 @@
           {{ blog_product_grid }}
         {%- endunless -%}
 
-        {%- comment -%} Older / newer article links (blog.next_article = older, previous_article = newer) {%- endcomment -%}
-        {%- assign older_article = blog.next_article -%}
-        {%- assign newer_article = blog.previous_article -%}
+        {%- comment -%}
+          Older / newer article links. blog.next_article/previous_article are empty here, so find
+          this post in the blog's list (newest first): the item before it is newer, the one after is older.
+        {%- endcomment -%}
+        {%- assign older_article = nil -%}
+        {%- assign newer_article = nil -%}
+        {%- paginate blog.articles by 250 -%}
+          {%- assign pager_prev = nil -%}
+          {%- assign pager_found = false -%}
+          {%- for a in blog.articles -%}
+            {%- if pager_found -%}
+              {%- assign older_article = a -%}
+              {%- break -%}
+            {%- endif -%}
+            {%- if a.id == article.id -%}
+              {%- assign pager_found = true -%}
+              {%- assign newer_article = pager_prev -%}
+            {%- endif -%}
+            {%- assign pager_prev = a -%}
+          {%- endfor -%}
+        {%- endpaginate -%}
         {%- if older_article or newer_article -%}
           <nav class="th-blog-pager" aria-label="More articles">
             {%- if older_article -%}
