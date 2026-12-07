@@ -178,6 +178,7 @@
             {%- assign pager_prev = a -%}
           {%- endfor -%}
         {%- endpaginate -%}
+        <p style="background:#ff0;padding:6px;font-size:14px">PAGERDEBUG blog={{ blog.handle }} count={{ blog.articles_count }} size={{ blog.articles.size }} found={{ pager_found }} older={{ older_article.title }} newer={{ newer_article.title }} next={{ blog.next_article }} prev={{ blog.previous_article }} aid={{ article.id }}</p>
         {%- if older_article or newer_article -%}
           <nav class="th-blog-pager" aria-label="More articles">
             {%- if older_article -%}
