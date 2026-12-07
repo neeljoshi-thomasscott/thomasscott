@@ -142,6 +142,8 @@
         {%- if blog_content contains '[products]' -%}
           {%- assign blog_grid_inline = true -%}
           {%- assign blog_content = blog_content
+            | replace: '<span>[products]</span>', '[products]'
+            | replace: '<p dir="ltr">[products]</p>', '[products]'
             | replace: '<p>[products]</p>', '[products]'
             | replace: '<p>[products]<br></p>', '[products]'
             | replace_first: '[products]', blog_product_grid
