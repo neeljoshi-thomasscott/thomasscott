@@ -141,14 +141,14 @@
         {%- assign blog_grid_inline = false -%}
         {%- if blog_content contains '[products]' -%}
           {%- assign blog_grid_inline = true -%}
-          {%- assign blog_content = blog_content
-            | replace: '<span>[products]</span>', '[products]'
-            | replace: '<p dir="ltr">[products]</p>', '[products]'
-            | replace: '<p>[products]</p>', '[products]'
-            | replace: '<p>[products]<br></p>', '[products]'
-            | replace_first: '[products]', blog_product_grid
-            | remove: '[products]'
-          -%}
+          {%- capture bpg_wrap_span -%}<span>[products]</span>{%- endcapture -%}
+          {%- capture bpg_wrap_ltr -%}<p dir="ltr">[products]</p>{%- endcapture -%}
+          {%- capture bpg_wrap_p -%}<p>[products]</p>{%- endcapture -%}
+          {%- assign blog_content = blog_content | replace: bpg_wrap_span, '[products]' -%}
+          {%- assign blog_content = blog_content | replace: bpg_wrap_ltr, '[products]' -%}
+          {%- assign blog_content = blog_content | replace: bpg_wrap_p, '[products]' -%}
+          {%- assign blog_content = blog_content | replace_first: '[products]', blog_product_grid -%}
+          {%- assign blog_content = blog_content | remove: '[products]' -%}
         {%- endif -%}
         <div class="th-blog-article-content rte" itemprop="articleBody">
           {{ blog_content }}
@@ -156,6 +156,44 @@
         {%- unless blog_grid_inline -%}
           {{ blog_product_grid }}
         {%- endunless -%}
+
+        {%- comment -%}
+          Older / newer article links: find this post in the blog's list (newest first).
+          The item before it is the newer post, the item after it is the older post.
+        {%- endcomment -%}
+        {%- assign older_article = blank -%}
+        {%- assign newer_article = blank -%}
+        {%- assign pager_prev = blank -%}
+        {%- assign pager_found = false -%}
+        {%- for a in blog.articles -%}
+          {%- if pager_found -%}
+            {%- assign older_article = a -%}
+            {%- break -%}
+          {%- endif -%}
+          {%- if a.id == article.id -%}
+            {%- assign pager_found = true -%}
+            {%- assign newer_article = pager_prev -%}
+          {%- endif -%}
+          {%- assign pager_prev = a -%}
+        {%- endfor -%}
+        {%- if older_article != blank or newer_article != blank -%}
+          <nav class="th-blog-pager" aria-label="More articles">
+            {%- if older_article != blank -%}
+              <a href="{{ older_article.url }}" class="th-blog-pager__link th-blog-pager__link--older" data-track="blog_pager_click" data-track-label="older">
+                <span class="th-blog-pager__label"><span aria-hidden="true">&larr;</span> Older article</span>
+                <span class="th-blog-pager__title">{{ older_article.title | escape }}</span>
+              </a>
+            {%- else -%}
+              <span class="th-blog-pager__spacer"></span>
+            {%- endif -%}
+            {%- if newer_article != blank -%}
+              <a href="{{ newer_article.url }}" class="th-blog-pager__link th-blog-pager__link--newer" data-track="blog_pager_click" data-track-label="newer">
+                <span class="th-blog-pager__label">Newer article <span aria-hidden="true">&rarr;</span></span>
+                <span class="th-blog-pager__title">{{ newer_article.title | escape }}</span>
+              </a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
 
         {% comment %} {% if article.tags.size > 0 and section.settings.show_tags %}
           <div class="th-blog-tags-wrap">
@@ -809,6 +847,72 @@ document.addEventListener("DOMContentLoaded", function () {
     padding: 18px 20px;
     border-left: 2px solid #111;
     background: #fafafa;
+  }
+
+  .th-blog-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 40px;
+  }
+
+  .th-blog-pager__link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px 22px;
+    border: 1px solid #dcdcdc;
+    background: #fff;
+    color: #111;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .th-blog-pager__link:hover {
+    border-color: #111;
+  }
+
+  .th-blog-pager__link--newer {
+    text-align: right;
+    grid-column: 2;
+  }
+
+  .th-blog-pager__label {
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.56);
+  }
+
+  .th-blog-pager__title {
+    font-size: 17px;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+
+  @media (max-width: 749px) {
+    .th-blog-pager {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .th-blog-pager__spacer {
+      display: none;
+    }
+
+    .th-blog-pager__link--newer {
+      grid-column: auto;
+    }
+
+    .th-blog-pager__link {
+      padding: 16px 18px;
+    }
+
+    .th-blog-pager__title {
+      font-size: 15px;
+    }
   }
 
   .th-blog-tags-wrap {
