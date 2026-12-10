@@ -1,6 +1,6 @@
 {%- doc -%}
   PDP pill "Pay only ₹X with Prepaid Discounts" + breakdown popup.
-  Prepaid = extra 5% off the selling price + free shipping. Scott Point Cash = 5% of the selling price.
+  Prepaid = extra 5% off the selling price + free shipping. Scott Points = 5% of the selling price, whole rupees.
 
   @param {object} variant - The selected variant
   @param {string} [form_id] - Product form id, so the popup's Add to Cart can submit it
@@ -15,7 +15,7 @@
   assign po_product_off = po_mrp | minus: po_price
   assign po_prepaid_off = po_price | times: 5 | divided_by: 100
   assign po_final = po_price | minus: po_prepaid_off
-  assign po_points = po_price | times: 5 | divided_by: 100
+  assign po_points = po_price | times: 5 | divided_by: 100.0 | divided_by: 100 | round
   if po_mrp > 0
     assign po_pct = po_product_off | times: 100 | divided_by: po_mrp
   endif
@@ -55,7 +55,7 @@
 
       <div class="prepaid-offer__earn">
         {{ po_coin }}
-        <span>You're earning <strong>{{ po_points | money }} Scott Point Cash</strong> on this order</span>
+        <span>You're earning <strong>₹{{ po_points }} Scott Points</strong> on this order</span>
       </div>
 
       <dl class="prepaid-offer__rows">

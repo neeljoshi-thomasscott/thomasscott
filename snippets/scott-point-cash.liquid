@@ -1,5 +1,5 @@
 {%- doc -%}
-  Coin label: "Earn ₹X Scott Point Cash", where X is 5% of the price.
+  Coin label: "Earn ₹X Scott Points", where X is 5% of the price rounded to whole rupees.
 
   @param {number} price - Price in paise (e.g. variant.price)
   @param {string} [style] - 'card' (product grid, compact) or 'pdp' (above Buy Now)
@@ -9,7 +9,7 @@
 {%- enddoc -%}
 
 {%- liquid
-  assign spc_points = price | times: 5 | divided_by: 100
+  assign spc_points = price | times: 5 | divided_by: 100.0 | divided_by: 100 | round
   assign spc_style = style | default: 'card'
 -%}
 
@@ -21,7 +21,7 @@
       <text x="8" y="10.9" text-anchor="middle" font-size="8" font-weight="700" font-family="Arial, sans-serif" fill="#B87300">S</text>
     </svg>
     <span class="scott-point-cash__text">
-      Earn <strong>{{ spc_points | money }}</strong> Scott Point Cash
+      Earn <strong>₹{{ spc_points }}</strong> Scott Points
     </span>
   </div>
 {%- endif -%}
