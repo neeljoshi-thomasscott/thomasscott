@@ -1,0 +1,76 @@
+{%- doc -%}
+  Coin label: "Earn ₹X Scott Point Cash", where X is 5% of the price.
+
+  @param {number} price - Price in paise (e.g. variant.price)
+  @param {string} [style] - 'card' (product grid, compact) or 'pdp' (above Buy Now)
+
+  @example
+  {% render 'scott-point-cash', price: product.selected_or_first_available_variant.price, style: 'card' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign spc_points = price | times: 5 | divided_by: 100
+  assign spc_style = style | default: 'card'
+-%}
+
+{%- if spc_points > 0 -%}
+  <div class="scott-point-cash scott-point-cash--{{ spc_style }}">
+    <svg class="scott-point-cash__coin" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="8" cy="8" r="7.5" fill="#F5B524"/>
+      <circle cx="8" cy="8" r="5.6" fill="#FFCD4D" stroke="#D9930B" stroke-width="0.8"/>
+      <text x="8" y="10.9" text-anchor="middle" font-size="8" font-weight="700" font-family="Arial, sans-serif" fill="#B87300">S</text>
+    </svg>
+    <span class="scott-point-cash__text">
+      Earn <strong>{{ spc_points | money }}</strong> Scott Point Cash
+    </span>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .scott-point-cash {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #1e1e1e;
+    line-height: 1.3;
+  }
+
+  .scott-point-cash__coin {
+    flex: 0 0 auto;
+  }
+
+  .scott-point-cash__text strong {
+    font-weight: 600;
+  }
+
+  .scott-point-cash--card {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  .scott-point-cash--pdp {
+    margin-bottom: 10px;
+    padding: 6px 12px;
+    font-size: 13px;
+    background: #fdf6e9;
+    border: 1px solid #f0dcb4;
+    border-radius: 6px;
+  }
+
+  .scott-point-cash--pdp .scott-point-cash__coin {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (max-width: 749px) {
+    .scott-point-cash--card {
+      font-size: 11px;
+      gap: 4px;
+    }
+
+    .scott-point-cash--card .scott-point-cash__coin {
+      width: 14px;
+      height: 14px;
+    }
+  }
+{% endstylesheet %}
