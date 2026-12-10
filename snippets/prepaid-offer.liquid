@@ -1,0 +1,258 @@
+{%- doc -%}
+  PDP pill "Pay only ₹X with Prepaid Discounts" + breakdown popup.
+  Prepaid = extra 5% off the selling price + free shipping. Scott Point Cash = 5% of the selling price.
+
+  @param {object} variant - The selected variant
+  @param {string} [form_id] - Product form id, so the popup's Add to Cart can submit it
+{%- enddoc -%}
+
+{%- liquid
+  assign po_price = variant.price
+  assign po_mrp = variant.compare_at_price | default: po_price
+  if po_mrp < po_price
+    assign po_mrp = po_price
+  endif
+  assign po_product_off = po_mrp | minus: po_price
+  assign po_prepaid_off = po_price | times: 5 | divided_by: 100
+  assign po_final = po_price | minus: po_prepaid_off
+  assign po_points = po_price | times: 5 | divided_by: 100
+  if po_mrp > 0
+    assign po_pct = po_product_off | times: 100 | divided_by: po_mrp
+  endif
+-%}
+
+{%- capture po_coin -%}
+  <svg class="prepaid-offer__coin" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+    <circle cx="8" cy="8" r="7.5" fill="#F5B524"/>
+    <circle cx="8" cy="8" r="5.6" fill="#FFCD4D" stroke="#D9930B" stroke-width="0.8"/>
+    <text x="8" y="10.9" text-anchor="middle" font-size="8" font-weight="700" font-family="Arial, sans-serif" fill="#B87300">S</text>
+  </svg>
+{%- endcapture -%}
+
+{%- if po_price > 0 -%}
+  <div class="prepaid-offer">
+    <button type="button" class="prepaid-offer__pill" data-prepaid-open data-track="pdp_prepaid_offer_open">
+      {{ po_coin }}
+      <span>Pay only <strong>{{ po_final | money }}</strong> with Prepaid Discounts</span>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M8 7.2v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="8" cy="4.9" r="0.9" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <dialog class="prepaid-offer__dialog" aria-labelledby="PrepaidOfferTitle-{{ variant.id }}">
+      <div class="prepaid-offer__handle" aria-hidden="true"></div>
+      <div class="prepaid-offer__head">
+        <div>
+          <p class="prepaid-offer__title" id="PrepaidOfferTitle-{{ variant.id }}">Get this for {{ po_final | money }}!</p>
+          <p class="prepaid-offer__sub">Stack up these offers for maximum discount</p>
+        </div>
+        <button type="button" class="prepaid-offer__close" data-prepaid-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="prepaid-offer__earn">
+        {{ po_coin }}
+        <span>You're earning <strong>{{ po_points | money }} Scott Point Cash</strong> on this order</span>
+      </div>
+
+      <dl class="prepaid-offer__rows">
+        <div><dt>MRP</dt><dd>{{ po_mrp | money }}</dd></div>
+        {%- if po_product_off > 0 -%}
+          <div><dt>{{ po_pct }}% Product discount</dt><dd>-{{ po_product_off | money }}</dd></div>
+        {%- endif -%}
+        <div><dt>Prepaid discount (5%)</dt><dd>-{{ po_prepaid_off | money }}</dd></div>
+        <div><dt>Shipping</dt><dd class="prepaid-offer__free">FREE</dd></div>
+        <div class="prepaid-offer__total"><dt>Final Price</dt><dd>{{ po_final | money }}</dd></div>
+      </dl>
+
+      <button type="button" class="prepaid-offer__cta" data-prepaid-add data-form-id="{{ form_id }}" data-track="pdp_prepaid_offer_add_to_cart">
+        Add to Cart
+      </button>
+    </dialog>
+  </div>
+{%- endif -%}
+
+<script>
+  (function () {
+    if (window.__prepaidOfferBound) return;
+    window.__prepaidOfferBound = true;
+    document.addEventListener('click', function (e) {
+      var open = e.target.closest('[data-prepaid-open]');
+      if (open) {
+        var d = open.parentElement.querySelector('.prepaid-offer__dialog');
+        if (d && !d.open) d.showModal();
+        return;
+      }
+      var dialog = e.target.closest('.prepaid-offer__dialog');
+      if (e.target.closest('[data-prepaid-close]') || (e.target.classList && e.target.classList.contains('prepaid-offer__dialog'))) {
+        if (dialog) dialog.close();
+        return;
+      }
+      var add = e.target.closest('[data-prepaid-add]');
+      if (add) {
+        var form = document.getElementById(add.dataset.formId);
+        var btn = form && form.querySelector('button[name="add"]');
+        if (dialog) dialog.close();
+        if (btn) btn.click();
+      }
+    });
+  })();
+</script>
+
+{% stylesheet %}
+  .prepaid-offer {
+    margin-bottom: 10px;
+  }
+
+  .prepaid-offer__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.3;
+    color: #1e1e1e;
+    text-align: left;
+    background: #fdf6e9;
+    border: 1px solid #f0dcb4;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .prepaid-offer__pill strong,
+  .prepaid-offer__earn strong {
+    font-weight: 600;
+  }
+
+  .prepaid-offer__coin {
+    flex: 0 0 auto;
+  }
+
+  .prepaid-offer__dialog {
+    width: min(400px, calc(100vw - 24px));
+    max-width: none;
+    margin: auto;
+    padding: 10px 16px 16px;
+    color: #1e1e1e;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgb(0 0 0 / 0.2);
+  }
+
+  .prepaid-offer__dialog::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+
+  .prepaid-offer__handle {
+    width: 36px;
+    height: 4px;
+    margin: 0 auto 12px;
+    background: #ddd;
+    border-radius: 4px;
+  }
+
+  .prepaid-offer__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .prepaid-offer__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .prepaid-offer__sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #666;
+  }
+
+  .prepaid-offer__close {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    height: 32px;
+    padding: 0;
+    color: #1e1e1e;
+    background: #f2f2f2;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .prepaid-offer__earn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    padding: 8px 12px;
+    font-size: 13px;
+    background: #fdf6e9;
+    border: 1px solid #f0dcb4;
+    border-radius: 6px;
+  }
+
+  .prepaid-offer__rows {
+    margin: 8px 0 0;
+  }
+
+  .prepaid-offer__rows > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    font-size: 14px;
+  }
+
+  .prepaid-offer__rows dt {
+    color: #444;
+  }
+
+  .prepaid-offer__rows dd {
+    margin: 0;
+  }
+
+  .prepaid-offer__free {
+    font-weight: 600;
+    color: #1a7f4b;
+  }
+
+  .prepaid-offer__total {
+    margin-top: 6px;
+    padding-top: 14px !important;
+    border-top: 1px solid #e5e5e5;
+    font-size: 16px !important;
+    font-weight: 600;
+  }
+
+  .prepaid-offer__total dt {
+    color: #1e1e1e !important;
+  }
+
+  .prepaid-offer__cta {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: #000;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 749px) {
+    .prepaid-offer__dialog {
+      margin: auto 0 0;
+      width: 100vw;
+      border-radius: 14px 14px 0 0;
+    }
+  }
+{% endstylesheet %}
