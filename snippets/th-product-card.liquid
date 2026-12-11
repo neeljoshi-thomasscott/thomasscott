@@ -328,10 +328,10 @@
         </div>
       {%- endif -%}
     </div>
+    {% render 'price', product_resource: product %}
     {% if show_points == true %}
       {% render 'scott-point-cash', price: product.selected_or_first_available_variant.price, style: 'card' %}
     {% endif %}
-    {% render 'price', product_resource: product %}
     {% if enable_swatches == true %}
       {% render 'th-swatches', product: product, card_attr: card_attr %}
     {% endif %}
