@@ -5,7 +5,14 @@
    Markup: snippets/ts-plp-toolbar.liquid, sections/main-collection.liquid
    ============================================================ */
 
-.ts-plp{background:#fff;}
+body.page_collection,
+body.page_collection main,
+body.page_collection .section-breadcrumb,
+.ts-plp,
+.ts-plp .section-background,
+.ts-plp .product-grid-container,
+.ts-plp .collection-wrapper,
+.ts-plp .plp-right-sec{background:#fff !important;}
 
 /* Old controls replaced by the toolbar (the filter drawer itself stays) */
 .ts-plp .filter-desktop,
