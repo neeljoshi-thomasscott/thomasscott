@@ -46,7 +46,16 @@
   {% endif %}
 
   {% if filter_style == 'vertical' %}
-    {% if in_drawer or filter.label == 'Category' or filter.label == 'Categories' %}
+    {%- liquid
+      assign ts_filter_label = filter.label | downcase
+      assign ts_open = false
+      if in_drawer
+        if filter.active_values.size > 0 or ts_filter_label contains 'size' or ts_filter_label contains 'colo'
+          assign ts_open = true
+        endif
+      endif
+    -%}
+    {% if ts_open or filter.label == 'Category' or filter.label == 'Categories' %}
       open
       open-by-default-on-mobile
       open-by-default-on-desktop
@@ -65,7 +74,7 @@
   {% endif %}
 
   {% if filter_style == 'vertical' %}
-    {% if forloop.first or is_first_filter or in_drawer %}
+    {% if in_drawer %}{% if ts_open %}open{% endif %}{% elsif forloop.first or is_first_filter %}
       open
     {% endif %}
   {% endif %}
@@ -364,6 +373,7 @@
                       >
                         {{- value.label }}
                       </label>
+                      {%- if in_drawer -%}<span class="facets__count">{{ value.count }}</span>{%- endif -%}
                     </label>
                   </fieldset>
                 {% else %}
@@ -422,6 +432,8 @@
                       id: input_id,
                       disabled: is_disabled,
                       inputRef: 'facetInputs[]',
+                      count: value.count,
+                      show_count: in_drawer,
                       events: 'on:pointerenter="/prefetchPage" on:pointerleave="/cancelPrefetchPage"'
                     %}
                   {% endif %}
