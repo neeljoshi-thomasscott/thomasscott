@@ -236,14 +236,14 @@ th-product-card .th-product-card__mobile-label,
 .ts-card .ts-card__price-mrp{font-size:12.5px; color:#8a8a8a; text-decoration:line-through;}
 .ts-card .ts-card__price-off{font-size:12px; font-weight:700; color:#C8102E; text-transform:uppercase; letter-spacing:.03em;}
 
-.ts-card .ts-card__meta{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; min-height:16px;}
+.ts-card .ts-card__meta{display:flex; flex-direction:column; align-items:flex-start; gap:6px; margin-top:6px;}
 .ts-card .ts-card__rating{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; line-height:16px; color:#1e1e1e; white-space:nowrap;}
 .ts-card .ts-card__star{color:#F5A623;}
 .ts-card .ts-card__rating strong{font-weight:500;}
 .ts-card .ts-card__rating-sep{width:1px; height:11px; background:#d0d0d0; margin:0 2px;}
 .ts-card .ts-card__verified{color:#2563EB;}
 .ts-card .ts-card__rating-count{color:#555;}
-.ts-card .ts-card__meta .scott-point-cash{margin:0 0 0 auto; font-size:11.5px; color:#555; gap:4px; white-space:nowrap;}
+.ts-card .ts-card__meta .scott-point-cash{margin:0; font-size:11.5px; color:#555; gap:4px; white-space:nowrap;}
 .ts-card .ts-card__meta .scott-point-cash strong{font-weight:400;}
 .ts-card .scott-point-cash__brand{display:none;}
 
