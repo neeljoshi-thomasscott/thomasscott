@@ -42,10 +42,19 @@
   endif
 -%}
 
-{% assign is_last_few = false %}
-{% if product.available and inventory > 0 and inventory <= 10 %}
-  {% assign is_last_few = true %}
-{% endif %}
+{%- comment -%} Last Few = whole product (all sizes together) has 10 or fewer left, not just the first size {%- endcomment -%}
+{%- liquid
+  assign total_inventory = 0
+  for v in product.variants
+    if v.inventory_quantity > 0
+      assign total_inventory = total_inventory | plus: v.inventory_quantity
+    endif
+  endfor
+  assign is_last_few = false
+  if product.available and total_inventory > 0 and total_inventory <= 10
+    assign is_last_few = true
+  endif
+-%}
 
 {% for tag in product.tags %}
   {% assign normalized_tag = tag | strip | downcase %}
