@@ -180,3 +180,96 @@ th-product-card .th-product-card__mobile-label,
 .offer-ribbons--pdp{position:absolute; top:16px; left:0; z-index:3; pointer-events:none; display:grid;}
 .offer-ribbons--pdp .offer-ribbon{height:28px; font-size:13px; padding:0 22px 0 12px;}
 @media (max-width:767px){.offer-ribbons--pdp{top:12px;} .offer-ribbons--pdp .offer-ribbon{height:24px; font-size:12px; padding:0 18px 0 10px;}}
+
+/* ============================================================
+   Grid card redesign (.ts-card) — collection, sale collection and search grids
+   ============================================================ */
+.ts-mobile-only{display:none;}
+@media (max-width:767px){.ts-mobile-only{display:inline;} .ts-desktop-only{display:none;}}
+
+.custom-product-card.ts-card .card-image-wrapper{border-radius:12px; overflow:hidden; background:#f1efea; isolation:isolate;}
+.custom-product-card.ts-card .product-image-slide img{border-radius:0;}
+
+/* Badge pill, top-left */
+.ts-card .ts-badge{position:absolute; top:10px; left:10px; z-index:12; display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px; font-size:11px; line-height:1; font-weight:700; letter-spacing:.03em; text-transform:uppercase; white-space:nowrap; pointer-events:none;}
+.ts-card .ts-badge--dark{background:#1e1e1e; color:#fff;}
+.ts-card .ts-badge--sale{background:#C2410C; color:#fff;}
+.ts-card .ts-badge--soldout{background:#fff; color:#1e1e1e; border:1px solid #d6d6d6; text-transform:none; letter-spacing:0; font-weight:600;}
+
+/* Wishlist: white circle, top-right */
+.ts-card .wishlisthero-floating{position:absolute !important; top:10px !important; right:10px !important; left:auto !important; z-index:13;}
+.ts-card .wishlisthero-floating button{width:36px !important; height:36px !important; min-width:0 !important; padding:0 !important; border-radius:50% !important; background:#fff !important; box-shadow:0 1px 4px rgba(0,0,0,.08) !important; display:flex !important; align-items:center; justify-content:center;}
+.ts-card .wishlisthero-floating button svg{width:17px !important; height:17px !important;}
+.ts-card .wishlisthero-floating button svg path{color:#1e1e1e;}
+
+/* Quick add: white "+" circle, bottom-right (always on mobile, on hover on desktop) */
+.custom-product-card.ts-card .quick-add-btn{width:40px; height:40px; right:12px; bottom:12px; border-radius:50%; background:#fff; color:#1e1e1e; box-shadow:0 1px 4px rgba(0,0,0,.1); padding:0;}
+.custom-product-card.ts-card .quick-add-btn__icon svg{width:18px; height:18px;}
+@media (min-width:768px) and (hover:hover){
+  .custom-product-card.ts-card .quick-add-btn{opacity:0; transform:translateY(4px); transition:opacity .2s, transform .2s;}
+  .custom-product-card.ts-card:hover .quick-add-btn,
+  .custom-product-card.ts-card .quick-add-btn:focus-visible,
+  .custom-product-card.ts-card .quick-add-btn[aria-expanded="true"]{opacity:1; transform:none;}
+}
+.custom-product-card.ts-card--sold-out .quick-add-btn{display:none;}
+.custom-product-card.ts-card--sold-out .product-image-slide img{opacity:.7;}
+
+/* Offer ribbons sit above the slider dots, clear of the + button */
+.custom-product-card.ts-card .offer-ribbons{bottom:14px;}
+
+/* Info */
+.custom-product-card.ts-card .ts-card__info{padding:10px 2px 0; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:8px;}
+.ts-card .ts-card__info > *{margin:0;}
+.ts-card .ts-card__info .colour-swatches-wrapper{grid-row:1; grid-column:1; margin-bottom:8px;}
+.ts-card .ts-card__rating{grid-row:1; grid-column:2; justify-self:end; margin-bottom:8px;}
+.ts-card .ts-card__info:not(:has(.colour-swatches-wrapper)) .ts-card__rating{grid-column:1 / -1; justify-self:start;}
+.ts-card .ts-card__title{grid-row:2; grid-column:1 / -1;}
+.ts-card .ts-card__price{grid-row:3; grid-column:1 / -1; margin-top:6px;}
+.ts-card .ts-card__info .scott-point-cash{grid-row:4; grid-column:1 / -1; margin-top:6px;}
+
+.custom-product-card.ts-card .card-info .ts-card__title{font-size:14px; line-height:20px; font-weight:500; color:#1e1e1e; margin:0; -webkit-line-clamp:1; text-transform:none;}
+.custom-product-card.ts-card .card-info .ts-card__title a{color:inherit;}
+
+.ts-card .ts-card__rating{display:inline-flex; align-items:center; gap:5px; font-size:12px; line-height:16px; color:#1e1e1e; white-space:nowrap;}
+.ts-card .ts-card__star{color:#F5A623;}
+.ts-card .ts-card__rating strong{font-weight:600;}
+.ts-card .ts-card__rating-sep{width:1px; height:12px; background:#d0d0d0; margin:0 2px;}
+.ts-card .ts-card__verified{color:#2563EB;}
+.ts-card .ts-card__rating-count{color:#555;}
+
+.ts-card .ts-card__price{display:flex; align-items:baseline; flex-wrap:wrap; column-gap:7px; row-gap:2px;}
+.ts-card .ts-card__price-now{font-size:17px; line-height:22px; font-weight:700; color:#1e1e1e;}
+.ts-card .ts-card__price-mrp{font-size:13px; color:#8a8a8a; text-decoration:line-through;}
+.ts-card .ts-card__price-save{font-size:12.5px; font-weight:600; color:#15803D;}
+
+.ts-card .scott-point-cash--card{font-size:11.5px; color:#7A5A12; gap:5px;}
+.ts-card .scott-point-cash--card strong{font-weight:500;}
+
+/* Swatches: round, ring on the selected colour */
+.ts-card .color-swatches{gap:7px;}
+.ts-card .color-swatches .color-swatch{width:18px !important; height:18px !important; border-radius:50%; border:1px solid #d6d6d6; transform:none !important;}
+.ts-card .color-swatches .color-swatch.active{border:1px solid #d6d6d6 !important; box-shadow:0 0 0 2px #fff, 0 0 0 3px #1e1e1e;}
+.ts-card .more-swatches{font-size:12px; color:#555; text-decoration:none;}
+
+.ts-card--sold-out .ts-card__title,
+.ts-card--sold-out .ts-card__price-now{color:#7a7a7a !important;}
+
+@media (max-width:767px){
+  .custom-product-card.ts-card .card-image-wrapper{border-radius:14px;}
+  .ts-card .ts-badge{top:8px; left:8px; height:24px; font-size:12px; text-transform:none; letter-spacing:0; font-weight:600;}
+  .ts-card .wishlisthero-floating{top:8px !important; right:8px !important;}
+  .custom-product-card.ts-card .quick-add-btn{width:38px; height:38px; right:8px; bottom:8px;}
+  .custom-product-card.ts-card .offer-ribbons{bottom:20px;}
+  .custom-product-card.ts-card .ts-card__info{display:flex; flex-direction:column; align-items:flex-start; padding-top:8px;}
+  .ts-card .ts-card__info .colour-swatches-wrapper{order:5; margin:8px 0 0;}
+  .ts-card .ts-card__rating{order:2; margin:4px 0 0; font-size:11.5px; gap:4px;}
+  .ts-card .ts-card__title{order:1;}
+  .ts-card .ts-card__price{order:3; margin-top:4px;}
+  .ts-card .ts-card__info .scott-point-cash{order:4; margin-top:4px;}
+  .custom-product-card.ts-card .card-info .ts-card__title{font-size:13.5px; line-height:19px; -webkit-line-clamp:2;}
+  .ts-card .ts-card__price-now{font-size:16px;}
+  .ts-card .ts-card__price-mrp{font-size:12px;}
+  .ts-card .ts-card__price-save{font-size:11.5px;}
+  .ts-card .scott-point-cash--card{font-size:11px;}
+  .ts-card .color-swatches .color-swatch{width:22px !important; height:22px !important;}
+}

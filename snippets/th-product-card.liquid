@@ -27,6 +27,21 @@
   {% assign is_sold_out = true %}
 {% endif %}
 
+{%- comment -%} Grid cards (collection / search) use the redesigned layout: .ts-card {%- endcomment -%}
+{%- liquid
+  assign ts_card = false
+  if show_points == true
+    assign ts_card = true
+  endif
+  assign ts_variant = product.selected_or_first_available_variant
+  assign ts_save = 0
+  assign ts_off_pct = 0
+  if ts_variant.compare_at_price > ts_variant.price
+    assign ts_save = ts_variant.compare_at_price | minus: ts_variant.price
+    assign ts_off_pct = ts_save | times: 100.0 | divided_by: ts_variant.compare_at_price | round
+  endif
+-%}
+
 {% assign is_last_few = false %}
 {% if product.available and inventory > 0 and inventory <= 10 %}
   {% assign is_last_few = true %}
@@ -104,7 +119,7 @@
 </style>
 
 <div
-  class="custom-product-card product-card th-product-card {{ card_id }}"
+  class="custom-product-card product-card th-product-card{% if ts_card %} ts-card{% if is_sold_out %} ts-card--sold-out{% endif %}{% endif %} {{ card_id }}"
   data-track-product
   data-product-id="{{ product.id }}"
   data-product-title="{{ product.title | escape }}"
@@ -116,7 +131,21 @@
 >
   <div class="item">
     <div class="card-image-wrapper">
-     {% if is_sold_out %}
+     {% if ts_card %}
+       {%- if is_sold_out -%}
+         <span class="ts-badge ts-badge--soldout">Sold out</span>
+       {%- elsif sitewide_covers_card != 'true' and collection.handle == 'archive-sale' or sitewide_covers_card != 'true' and template.suffix == 'archive-sale' -%}
+         <span class="ts-badge ts-badge--sale">Flat Price</span>
+       {%- elsif is_new_product -%}
+         <span class="ts-badge ts-badge--dark"><span class="ts-desktop-only">New Arrival</span><span class="ts-mobile-only">New</span></span>
+       {%- elsif ts_off_pct > 0 -%}
+         <span class="ts-badge ts-badge--sale">&minus;{{ ts_off_pct }}%</span>
+       {%- elsif is_last_few -%}
+         <span class="ts-badge ts-badge--dark">Last few</span>
+       {%- elsif is_bestseller -%}
+         <span class="ts-badge ts-badge--dark">Bestseller</span>
+       {%- endif -%}
+     {% elsif is_sold_out %}
           <div class="sold-out-badge sale-badge">Sold Out</div>
           {% elsif sitewide_covers_card != 'true' and collection.handle == 'archive-sale' or sitewide_covers_card != 'true' and template.suffix == 'archive-sale' %}
           <div class="flat-price-badge sale-badge">Flat Price</div>
@@ -280,6 +309,9 @@
         aria-label="{{ add_to_cart_label | escape }}"
       >
         <span class="quick-add-btn__icon" data-default-icon>
+          {%- if ts_card -%}
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          {%- else -%}
           <svg
             width="20"
             height="20"
@@ -294,12 +326,44 @@
               stroke-linejoin="round"
             ></path>
           </svg>
+          {%- endif -%}
         </span>
       </button>
       {% render 'product-card-size-variants', product: product, card_attr: card_attr %}
     </div>
   </div>
 
+  {%- if ts_card -%}
+  <div class="card-info ts-card__info">
+    <h3 class="product-title ts-card__title">
+      <a href="{{ product.url }}" data-track="select_item" data-track-label="title">
+        {{- product.metafields.custom.short_title | default: product.title -}}
+      </a>
+    </h3>
+    {%- assign card_rating_count = product.metafields.reviews.rating_count.value | default: 0 -%}
+    {%- if card_rating_count > 0 -%}
+      {%- assign card_rating = product.metafields.reviews.rating.value.rating | round: 1 -%}
+      <div class="ts-card__rating" aria-label="Rated {{ card_rating }} out of 5 from {{ card_rating_count }} reviews">
+        <svg class="ts-card__star" width="12" height="12" viewBox="0 0 15 14" aria-hidden="true"><path d="M7.0863 0L9.27596 4.43602L14.1726 5.15174L10.6294 8.60277L11.4656 13.4781L7.0863 11.1751L2.70697 13.4781L3.54315 8.60277L0 5.15174L4.89663 4.43602L7.0863 0Z" fill="currentColor"/></svg>
+        <strong>{{ card_rating }}</strong>
+        <span class="ts-card__rating-sep" aria-hidden="true"></span>
+        <svg class="ts-card__verified" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.5 12.2l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="ts-card__rating-count">({{ card_rating_count }} Review{% if card_rating_count != 1 %}s{% endif %})</span>
+      </div>
+    {%- endif -%}
+    <div class="ts-card__price" ref="priceContainer">
+      <span class="ts-card__price-now">{{ ts_variant.price | money }}</span>
+      {%- if ts_save > 0 -%}
+        <s class="ts-card__price-mrp">{{ ts_variant.compare_at_price | money }}</s>
+        <span class="ts-card__price-save">Save {{ ts_save | money }}</span>
+      {%- endif -%}
+    </div>
+    {% render 'scott-point-cash', price: ts_variant.price, style: 'card' %}
+    {% if enable_swatches == true %}
+      {% render 'th-swatches', product: product, card_attr: card_attr %}
+    {% endif %}
+  </div>
+  {%- else -%}
   <div class="card-info">
     {% comment %}
       <h3 class="product-title">
@@ -336,6 +400,7 @@
       {% render 'th-swatches', product: product, card_attr: card_attr %}
     {% endif %}
   </div>
+  {%- endif -%}
   {% render 'th-quick-add', product: product, section_id: section.id, btn_id: btn_id %}
 
   <input type="hidden" name="variant_id" value="{{ product.selected_or_first_available_variant.id }}">
