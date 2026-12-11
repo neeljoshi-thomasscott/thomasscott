@@ -343,7 +343,13 @@
       {%- if ts_colour_count > 0 -%}
         {% render 'th-swatches', product: product, card_attr: card_attr %}
       {%- else -%}
-        <div class="ts-card__one-colour">One colour</div>
+        {%- assign ts_own_colour = "" -%}
+        {%- for ts_c in product.metafields.shopify.color-pattern.value -%}{%- assign ts_own_colour = ts_c.color -%}{%- assign ts_own_label = ts_c.label -%}{%- break -%}{%- endfor -%}
+        <div class="colour-swatches-wrapper ts-card__one-colour">
+          {%- if ts_own_colour != blank -%}
+            <div class="color-swatches"><span class="color-swatch active" title="{{ ts_own_label | escape }}" style="width:16px;height:16px;display:inline-block;background-color:{{ ts_own_colour }}"></span></div>
+          {%- endif -%}
+        </div>
       {%- endif -%}
     {%- endif -%}
     <h3 class="product-title ts-card__title">

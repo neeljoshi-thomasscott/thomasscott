@@ -191,8 +191,8 @@ th-product-card .th-product-card__mobile-label,
 
 .custom-product-card.ts-card .card-image-wrapper{border-radius:0; overflow:hidden; background:#fff;}
 
-/* Badge, square, top-left corner */
-.ts-card .ts-badge{position:absolute; top:0; left:0; z-index:12; display:inline-flex; align-items:center; height:26px; padding:0 10px; background:#fff; color:#1e1e1e; font-size:10.5px; line-height:1; font-weight:500; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap; pointer-events:none;}
+/* Badge, square, bottom-left of image (taupe, white letter-spaced text) */
+.ts-card .ts-badge{position:absolute; bottom:12px; left:12px; top:auto; z-index:12; display:inline-flex; align-items:center; height:24px; padding:0 9px; background:#7A7671; color:#fff; font-size:10.5px; line-height:1; font-weight:600; letter-spacing:.16em; text-transform:uppercase; white-space:nowrap; pointer-events:none;}
 .ts-card .ts-badge--dark{background:#1e1e1e; color:#fff;}
 .ts-card .ts-badge--sale{background:#C8102E; color:#fff;}
 
@@ -227,6 +227,7 @@ th-product-card .th-product-card__mobile-label,
 .ts-card .ts-card__info .colour-swatches-wrapper,
 .ts-card .ts-card__one-colour{min-height:16px; margin-bottom:8px; display:flex; align-items:center;}
 .ts-card .ts-card__one-colour{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:#777;}
+.ts-card .ts-card__one-colour .color-swatch{cursor:default;}
 
 .custom-product-card.ts-card .card-info .ts-card__title{font-size:14px; line-height:20px; font-weight:400; color:#1e1e1e; margin:0; -webkit-line-clamp:1; text-transform:none; letter-spacing:0;}
 .custom-product-card.ts-card .card-info .ts-card__title a{color:inherit;}
@@ -257,7 +258,7 @@ th-product-card .th-product-card__mobile-label,
 .ts-card--sold-out .ts-card__price-now{color:#8a8a8a !important;}
 
 @media (max-width:767px){
-  .ts-card .ts-badge{height:24px; padding:0 8px; font-size:10px;}
+  .ts-card .ts-badge{bottom:8px; left:8px; height:22px; padding:0 7px; font-size:9.5px; letter-spacing:.12em;}
   .custom-product-card.ts-card .ts-card__info{padding:10px 8px 0;}
   .ts-card .ts-card__info .colour-swatches-wrapper,
   .ts-card .ts-card__one-colour{margin-bottom:10px;}
