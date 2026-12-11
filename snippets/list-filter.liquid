@@ -46,7 +46,7 @@
   {% endif %}
 
   {% if filter_style == 'vertical' %}
-    {% if filter.label == 'Category' or filter.label == 'Categories' %}
+    {% if in_drawer or filter.label == 'Category' or filter.label == 'Categories' %}
       open
       open-by-default-on-mobile
       open-by-default-on-desktop
@@ -65,7 +65,7 @@
   {% endif %}
 
   {% if filter_style == 'vertical' %}
-    {% if forloop.first or is_first_filter %}
+    {% if forloop.first or is_first_filter or in_drawer %}
       open
     {% endif %}
   {% endif %}

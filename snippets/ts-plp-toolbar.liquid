@@ -1,0 +1,217 @@
+{%- doc -%}
+  Collection page header + toolbar (redesign):
+  desktop: title · count | Filters button, sub-collection chips, Sort dropdown
+  mobile: back arrow + title / count, scrolling chips, floating Filter | Sort pill, Sort bottom sheet.
+  Filters open the theme's own #filters-drawer.
+
+  @param {collection} collection
+  @param {object} [sub_meta] - collection.metafields.custom.new_sub_cat.value (chips)
+  @param {string} section_id
+{%- enddoc -%}
+{%- liquid
+  assign tsp_n = collection.products_count
+  if tsp_n >= 1000
+    assign tsp_th = tsp_n | divided_by: 1000
+    assign tsp_rest = tsp_n | modulo: 1000 | prepend: '00' | slice: -3, 3
+    assign tsp_n_fmt = tsp_th | append: ',' | append: tsp_rest
+  else
+    assign tsp_n_fmt = tsp_n
+  endif
+
+  assign tsp_sort = collection.sort_by | default: collection.default_sort_by
+
+  assign tsp_active = 0
+  for filter in collection.filters
+    case filter.type
+      when 'price_range'
+        if filter.min_value.value != null or filter.max_value.value != null
+          assign tsp_active = tsp_active | plus: 1
+        endif
+      when 'boolean'
+        if filter.active_values[0].value
+          assign tsp_active = tsp_active | plus: 1
+        endif
+      else
+        assign tsp_active = tsp_active | plus: filter.active_values.size
+    endcase
+  endfor
+
+  assign tsp_sort_list = 'manual|Featured,created-descending|New arrivals,price-ascending|Price: low to high,price-descending|Price: high to low,best-selling|Best sellers' | split: ','
+  assign tsp_sort_label = ''
+  assign tsp_in_list = false
+  for opt in tsp_sort_list
+    assign parts = opt | split: '|'
+    if parts[0] == tsp_sort
+      assign tsp_sort_label = parts[1]
+      assign tsp_in_list = true
+    endif
+  endfor
+  if tsp_sort_label == blank
+    for option in collection.sort_options
+      if option.value == tsp_sort
+        assign tsp_sort_label = option.name
+      endif
+    endfor
+  endif
+-%}
+
+<div class="ts-plp-bar">
+  <div class="ts-plp-head">
+    <button type="button" class="ts-plp-back" data-ts-back aria-label="Back">
+      <svg width="10" height="16" viewBox="0 0 8 13" fill="none" aria-hidden="true"><path d="M6.75 11.75L.75 6.25l6-5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="ts-plp-titles">
+      <h1 class="ts-plp-title">{{ collection.title }}</h1>
+      <span class="ts-plp-count"><span class="ts-desktop-only">&middot; {{ tsp_n_fmt }} styles</span><span class="ts-mobile-only">{{ tsp_n_fmt }} products</span></span>
+    </div>
+  </div>
+
+  <div class="ts-plp-controls">
+    <button
+      type="button"
+      class="ts-plp-filters-btn"
+      on:click="#filters-drawer/showDialog"
+      data-track="filter_open"
+      data-track-label="toolbar"
+    >
+      <svg width="16" height="16" viewBox="0 0 16 15" fill="none" aria-hidden="true"><path d="M1 3.5h8M13 3.5h2M1 11.5h3M8 11.5h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="11" cy="3.5" r="2" stroke="currentColor" stroke-width="1.3"/><circle cx="6" cy="11.5" r="2" stroke="currentColor" stroke-width="1.3"/></svg>
+      Filters
+      {%- if tsp_active > 0 -%}<span class="ts-plp-bubble">{{ tsp_active }}</span>{%- endif -%}
+    </button>
+
+    {%- if sub_meta != blank -%}
+      <span class="ts-plp-divider" aria-hidden="true"></span>
+      <nav class="ts-plp-chips" aria-label="Shop by type">
+        {%- for subColl in sub_meta.collections.value -%}
+          <a
+            href="{{ subColl.url }}"
+            class="ts-chip{% if request.path == subColl.url %} is-active{% endif %}"
+            {% if request.path == subColl.url %}aria-current="page"{% endif %}
+            data-track="collection_tile_click"
+            data-track-label="{% if forloop.first %}All{% else %}{{ subColl.metafields.custom.sub_coll_title.value | default: subColl.title | escape }}{% endif %}"
+            data-track-action="sub_collection_pill"
+            data-track-section="{{ section_id }}"
+          >
+            {%- if forloop.first -%}
+              All
+            {%- else -%}
+              {{- subColl.metafields.custom.sub_coll_title.value | default: subColl.title -}}
+            {%- endif -%}
+          </a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+
+    <label class="ts-plp-sort">
+      <span class="ts-plp-sort__label">Sort</span>
+      <select data-ts-sort aria-label="Sort by">
+        {%- for opt in tsp_sort_list -%}
+          {%- assign parts = opt | split: '|' -%}
+          <option value="{{ parts[0] }}"{% if parts[0] == tsp_sort %} selected{% endif %}>{{ parts[1] }}</option>
+        {%- endfor -%}
+        {%- unless tsp_in_list -%}<option value="{{ tsp_sort }}" selected>{{ tsp_sort_label }}</option>{%- endunless -%}
+      </select>
+      <svg class="ts-plp-sort__caret" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </label>
+  </div>
+</div>
+
+{%- comment -%} Mobile: floating Filter | Sort pill above the bottom nav {%- endcomment -%}
+<div class="ts-plp-dock">
+  <button type="button" class="ts-plp-dock__btn" on:click="#filters-drawer/showDialog" data-track="filter_open" data-track-label="dock">
+    <svg width="18" height="18" viewBox="0 0 16 15" fill="none" aria-hidden="true"><path d="M1 3.5h8M13 3.5h2M1 11.5h3M8 11.5h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="11" cy="3.5" r="2" stroke="currentColor" stroke-width="1.3"/><circle cx="6" cy="11.5" r="2" stroke="currentColor" stroke-width="1.3"/></svg>
+    Filter
+    {%- if tsp_active > 0 -%}<span class="ts-plp-bubble ts-plp-bubble--light">{{ tsp_active }}</span>{%- endif -%}
+  </button>
+  <span class="ts-plp-dock__sep" aria-hidden="true"></span>
+  <button type="button" class="ts-plp-dock__btn" data-ts-sort-open="ts-sort-sheet-{{ section_id }}" data-track="sort_open" data-track-label="dock">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M5 15V3M5 3L2 6M5 3l3 3M13 3v12m0 0l-3-3m3 3l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Sort <span class="ts-plp-dock__value">&middot; {{ tsp_sort_label }}</span>
+  </button>
+</div>
+
+<dialog class="ts-sort-sheet" id="ts-sort-sheet-{{ section_id }}" aria-labelledby="ts-sort-title-{{ section_id }}">
+  <div class="ts-sort-sheet__inner">
+  <div class="ts-sort-sheet__handle" aria-hidden="true"></div>
+  <div class="ts-sort-sheet__head">
+    <h2 id="ts-sort-title-{{ section_id }}">Sort by</h2>
+    <button type="button" class="ts-sort-sheet__close" data-ts-sort-close aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="ts-sort-sheet__list" role="radiogroup" aria-label="Sort by">
+    {%- for opt in tsp_sort_list -%}
+      {%- assign parts = opt | split: '|' -%}
+      <label class="ts-sort-sheet__option">
+        <span>{{ parts[1] }}</span>
+        <input type="radio" name="ts-sort-{{ section_id }}" value="{{ parts[0] }}"{% if parts[0] == tsp_sort %} checked{% endif %}>
+        <span class="ts-sort-sheet__radio" aria-hidden="true"></span>
+      </label>
+    {%- endfor -%}
+  </div>
+  <button type="button" class="ts-sort-sheet__apply" data-ts-sort-apply>Show {{ tsp_n_fmt }} products</button>
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    if (window.__tsPlpToolbar) return;
+    window.__tsPlpToolbar = true;
+
+    function goSort(value) {
+      var url = new URL(window.location.href);
+      url.searchParams.set('sort_by', value);
+      url.searchParams.delete('page');
+      window.location.href = url.toString();
+    }
+
+    document.addEventListener('change', function (e) {
+      var sel = e.target.closest && e.target.closest('select[data-ts-sort]');
+      if (sel) goSort(sel.value);
+    });
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t.closest) return;
+
+      var back = t.closest('[data-ts-back]');
+      if (back) {
+        if (document.referrer && document.referrer.indexOf(window.location.host) !== -1 && window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = '/collections';
+        }
+        return;
+      }
+
+      var open = t.closest('[data-ts-sort-open]');
+      if (open) {
+        var sheet = document.getElementById(open.getAttribute('data-ts-sort-open'));
+        if (sheet && !sheet.open) {
+          sheet.showModal();
+          document.documentElement.classList.add('ts-scroll-lock');
+        }
+        return;
+      }
+
+      var sheetEl = t.closest('.ts-sort-sheet');
+      if (t.closest('[data-ts-sort-close]') || (t.classList && t.classList.contains('ts-sort-sheet'))) {
+        // close button, or a click on the backdrop (the dialog element itself)
+        (sheetEl || t).close();
+        return;
+      }
+
+      if (t.closest('[data-ts-sort-apply]') && sheetEl) {
+        var checked = sheetEl.querySelector('input[type="radio"]:checked');
+        sheetEl.close();
+        if (checked) goSort(checked.value);
+      }
+    });
+
+    document.addEventListener('close', function (e) {
+      if (e.target.classList && e.target.classList.contains('ts-sort-sheet')) {
+        document.documentElement.classList.remove('ts-scroll-lock');
+      }
+    }, true);
+  })();
+</script>

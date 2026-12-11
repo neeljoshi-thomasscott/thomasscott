@@ -416,7 +416,8 @@
   }
 {% endjavascript %}
 
-<div class="{{ section.settings.custom_class }} ">
+{{ 'ts-plp.css' | asset_url | stylesheet_tag }}
+<div class="{{ section.settings.custom_class }} ts-plp">
   <div class="section-background color-{{ section.settings.color_scheme }}"></div>
   <results-list
     class="section product-grid-container color-{{ section.settings.color_scheme }}"
@@ -439,6 +440,7 @@
       {%- assign sub_meta = collection.metafields.custom.new_sub_cat.value -%}
 
       <div class="plp-right-sec">
+      {% render 'ts-plp-toolbar', collection: collection, sub_meta: sub_meta, section_id: section.id %}
       <div class="sub-collections-wrapper">
         <div class="custom-filter-wrapp">
           {% content_for 'block',
