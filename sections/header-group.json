@@ -39,11 +39,11 @@
         "announcement_3NP79i": {
           "type": "announcement",
           "settings": {
-            "text": "Buy 3 Get 3 Free + 5% Off on Prepaid Orders.",
-            "link": "shopify://collections/black-friday-sale",
-            "start_date": "2026-11-20",
+            "text": "Buy 3 Get 2 Free | Buy 2 Get 1 Free | 5% off on prepaid orders",
+            "link": "shopify://collections/year-end-sale",
+            "start_date": "2026-12-14",
             "start_time": "00:00",
-            "end_date": "2026-11-22",
+            "end_date": "2027-01-01",
             "end_time": "23:59"
           }
         },
