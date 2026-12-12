@@ -15,12 +15,12 @@
       "settings": {
         "desktop_image": "shopify://shop_images/desktop-pdp-offer_banner_1.jpg",
         "mobile_image": "shopify://shop_images/mobile_pdp_offer_banner_1.jpg",
-        "link": "shopify://collections/black-friday-sale",
+        "link": "shopify://collections/year-end-sale",
         "alt": "Festive Sale offer",
         "loading": "eager",
-        "start_date": "2026-11-20",
+        "start_date": "2026-12-14",
         "start_time": "00:00",
-        "end_date": "2026-11-22",
+        "end_date": "2027-01-01",
         "end_time": "23:59"
       }
     },
