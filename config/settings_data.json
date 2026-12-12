@@ -175,6 +175,20 @@
               "end_date": "2027-01-01",
               "end_time": "23:59"
             }
+          },
+          "reward_qBcDM8": {
+            "type": "reward",
+            "settings": {
+              "goal": 3,
+              "reward_type": "free_gift",
+              "reward_text": "B2G1",
+              "suffix": "",
+              "before_text": "Add {{goal}} more items to unlock B2G1",
+              "start_date": "2026-12-14",
+              "start_time": "00:00",
+              "end_date": "2027-01-01",
+              "end_time": "23:59"
+            }
           }
         },
         "block_order": [
@@ -182,7 +196,8 @@
           "ts-cart-drawer-0",
           "banner_G7LrbX",
           "ts-cart-drawer-1",
-          "reward_wLhT4D"
+          "reward_wLhT4D",
+          "reward_qBcDM8"
         ],
         "settings": {
           "enable": true,
