@@ -164,17 +164,16 @@
           },
           "reward_wLhT4D": {
             "type": "reward",
-            "disabled": true,
             "settings": {
               "goal": 5,
               "reward_type": "free_gift",
               "reward_text": "B3G2",
               "suffix": "",
               "before_text": "Add {{goal}} more items to unlock B3G2",
-              "start_date": "2026-10-14",
+              "start_date": "2026-12-14",
               "start_time": "00:00",
-              "end_date": "",
-              "end_time": ""
+              "end_date": "2027-01-01",
+              "end_time": "23:59"
             }
           }
         },
@@ -288,7 +287,6 @@
         "type": "shopify://apps/return-prime-order-return/blocks/shop-now/01a0683f-be10-74da-a263-7b693fe0d068",
         "disabled": false,
         "settings": {
-          "api_base": "https://api.returnprime.co",
           "accent_color": "#111111",
           "custom_checkout_selectors": "",
           "custom_checkout_paths": ""
