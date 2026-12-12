@@ -21,7 +21,6 @@
     },
     "offer_banner_plp": {
       "type": "offer-banner",
-      "disabled": true,
       "name": "Offer Banner",
       "settings": {
         "desktop_image": "shopify://shop_images/desktop-pdp-offer_banner.jpg",
@@ -29,9 +28,9 @@
         "link": "",
         "alt": "Festive Sale offer",
         "loading": "eager",
-        "start_date": "2026-10-14",
+        "start_date": "2026-12-14",
         "start_time": "00:00",
-        "end_date": "2026-11-12",
+        "end_date": "2027-01-01",
         "end_time": "23:59"
       }
     },
