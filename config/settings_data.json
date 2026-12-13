@@ -127,7 +127,7 @@
           "ts-cart-drawer-0": {
             "type": "banner",
             "settings": {
-              "title": "EXTRA 10% OFF ON PREPAID",
+              "title": "EXTRA 5% OFF ON PREPAID",
               "show_subtext": false,
               "subtext": "",
               "start_date": "",
@@ -150,10 +150,11 @@
           },
           "ts-cart-drawer-1": {
             "type": "reward",
+            "disabled": true,
             "settings": {
               "goal": 6,
               "reward_type": "free_gift",
-              "reward_text": "B3G3",
+              "reward_text": "B3G2",
               "suffix": "",
               "before_text": "Add {{goal}} more items to unlock B3G3",
               "start_date": "2026-11-20",
