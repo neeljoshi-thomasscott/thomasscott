@@ -145,6 +145,9 @@
         case fit_key
           when 'slim', 'baggy', 'carrot', 'straight', 'bootcut', 'skinny', 'relaxed', 'loose'
             assign key = 'jeans-' | append: fit_key
+          when 'regular'
+            # Temporary (Dec 2026): no Regular Fit jeans chart yet, so Regular jeans use the Straight Fit chart
+            assign key = 'jeans-straight'
         endcase
       endif
     when 'trousers'
