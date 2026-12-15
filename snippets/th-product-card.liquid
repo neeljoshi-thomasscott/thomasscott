@@ -59,16 +59,10 @@
 {%- liquid
   # Flat Price badge stays hidden only on products the site-wide ribbons actually cover.
   assign sitewide_covers_card = sitewide_offer
-  assign offer_only_tag = settings.offer_ribbons_only_tag | strip | downcase
-  if sitewide_offer == 'true' and offer_only_tag != blank
-    assign sitewide_covers_card = 'false'
-    for t in product.tags
-      assign t_norm = t | strip | downcase
-      if t_norm == offer_only_tag
-        assign sitewide_covers_card = 'true'
-        break
-      endif
-    endfor
+  if sitewide_offer == 'true'
+    capture sitewide_covers_card
+      render 'offer-in-scope', product: product
+    endcapture
   endif
 -%}
 {% capture card_attr %}

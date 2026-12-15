@@ -1,0 +1,39 @@
+{%- comment -%}
+  Prints true/false: whether the site-wide offer ribbons (Theme settings → Offer ribbons) cover this product.
+  When "only products in this collection" and/or "only products with this tag" are filled in,
+  the product must match every filter that is filled in. Both empty → every product.
+
+  Accepts:
+  - product {object} - the product
+
+  Usage:
+  {% capture in_scope %}{% render 'offer-in-scope', product: product %}{% endcapture %}
+{%- endcomment -%}
+{%- liquid
+  assign in_scope = true
+
+  assign only_collection = settings.offer_ribbons_only_collection
+  if only_collection != blank
+    assign in_scope = false
+    for c in product.collections
+      if c.id == only_collection.id
+        assign in_scope = true
+        break
+      endif
+    endfor
+  endif
+
+  assign only_tag = settings.offer_ribbons_only_tag | strip | downcase
+  if in_scope and only_tag != blank
+    assign in_scope = false
+    for tag in product.tags
+      assign normalized_tag = tag | strip | downcase
+      if normalized_tag == only_tag
+        assign in_scope = true
+        break
+      endif
+    endfor
+  endif
+
+  echo in_scope
+-%}

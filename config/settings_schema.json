@@ -160,10 +160,16 @@
         "info": "Defaults to 23:59. Dates and times use the store's time zone."
       },
       {
+        "type": "collection",
+        "id": "offer_ribbons_only_collection",
+        "label": "Site-wide: only products in this collection",
+        "info": "Optional, e.g. Year End Sale. Leave empty to show on every product."
+      },
+      {
         "type": "text",
         "id": "offer_ribbons_only_tag",
         "label": "Site-wide: only products with this tag",
-        "info": "Optional, e.g. Black Friday Sale. Leave empty to show on every product."
+        "info": "Optional, e.g. Black Friday Sale. Leave empty to show on every product. If a collection is also picked, products must be in it and have the tag."
       },
       {
         "type": "header",
