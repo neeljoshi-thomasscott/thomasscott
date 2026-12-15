@@ -1,7 +1,8 @@
 {%- comment -%}
   Buy 2 Get 1 / Buy 3 Get 2 ribbons for a product: from its tags ("offer-b2g1", "offer-b3g2"),
   or both on every product while the site-wide offer is on (Theme settings → Offer ribbons),
-  limited to products with the "only products with this tag" setting when it is filled in.
+  limited by the "only products in this collection" / "only products with this tag" settings
+  when they are filled in (see offer-in-scope).
   Ribbon text and colours come from Theme settings.
   They take turns when a product has both.
 
@@ -22,20 +23,11 @@
 
   assign has_b2g1 = false
   assign has_b3g2 = false
-  assign only_tag = settings.offer_ribbons_only_tag | strip | downcase
-  assign in_scope = true
-  if only_tag != blank
-    assign in_scope = false
-    for tag in product.tags
-      assign normalized_tag = tag | strip | downcase
-      if normalized_tag == only_tag
-        assign in_scope = true
-        break
-      endif
-    endfor
-  endif
+  capture in_scope
+    render 'offer-in-scope', product: product
+  endcapture
 
-  if sitewide == 'true' and in_scope
+  if sitewide == 'true' and in_scope == 'true'
     assign has_b2g1 = true
     assign has_b3g2 = true
   elsif sitewide != 'true'
