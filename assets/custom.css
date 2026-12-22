@@ -472,14 +472,3 @@ button.product__form--add-to-cart svg {
   cursor: not-allowed;
   pointer-events: none;
 }
-/* PLP sub-collection tabs (desktop): fill the row up to the grid-size icons
-   instead of stopping at a fixed max-width (style.css caps it at 800/650/450/280px),
-   run the divider line across the full row, and fade the right edge so tabs
-   that don't fit read as scrollable. */
-@media (min-width: 768px) {
-  .plp-right-sec .tabs-wrapp{gap:24px; border-bottom:1px solid rgba(221, 221, 221, 0.7);}
-  .plp-right-sec .tab-block{flex:1 1 auto; min-width:0; max-width:none; border-bottom:0; padding-right:48px;
-    -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 48px), transparent);
-            mask-image:linear-gradient(to right, #000 calc(100% - 48px), transparent);}
-  .plp-right-sec .tabs-wrapp .facets-controls-wrapper{flex:0 0 auto;}
-}
