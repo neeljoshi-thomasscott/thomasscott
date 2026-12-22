@@ -486,3 +486,15 @@ button.product__form--add-to-cart svg {
             mask-image:linear-gradient(to right, #000 calc(100% - 48px), transparent);}
   .plp-right-sec .tabs-wrapp .facets-controls-wrapper{flex:0 0 auto;}
 }
+
+/* Footer (desktop): link columns fill the row to the right edge instead of a fixed 750px block,
+   spaced evenly, and labels like "Colour wise collection" / "Customer service" stay on one line. */
+@media (min-width: 992px) {
+  .footer .footer-top{flex-wrap:nowrap;}
+  .footer .footer-right{flex:1 1 auto; width:auto; min-width:0; justify-content:space-between; gap:40px;}
+  .footer .footer-right .footer-col{width:auto; flex:0 1 auto;}
+  .footer .footer-right .footer-col .thomassmheading, .footer .footer-right .footer-list li a{white-space:nowrap;}
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .footer .footer-right{gap:24px;}
+}
